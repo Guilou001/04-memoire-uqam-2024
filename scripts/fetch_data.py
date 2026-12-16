@@ -1,6 +1,6 @@
 """Télécharge les données brutes dans data/raw_data/ (idempotent).
 
-- Prix quotidiens des 49 titres canadiens et des 50 titres américains, et des indices de référence
+- Prix quotidiens des 50 titres canadiens et des 50 titres américains, et des indices de référence
   (^GSPTSE -> S&P/TSX composite, ^GSPC -> S&P 500, ^IXIC -> NASDAQ) via yfinance, 2000-01-01 -> 2024-06-01, prix de
   clôture ajustés (auto_adjust=True), comme dans les fichiers utilisés par le mémoire.
 - FRED-MD (McCracken et Ng) : à déposer à la main sous ``data/raw_data/Fred-MD.csv`` (séparateur « ; »,
