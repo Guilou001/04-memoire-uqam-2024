@@ -1,7 +1,7 @@
 """Part des dates où un modèle prédit la même valeur pour tous les titres (égalités de rangs).
 
 Quand toutes les prédictions d'une date sont égales, le classement « top 10 » ne dépend plus du modèle mais
-de l'ordre des colonnes (alphabétique). Ce script mesure cette part pour chaque modèle et chaque pays sur la
+de l'ordre des colonnes. Ce script mesure cette part pour chaque modèle et chaque pays sur la
 période principale, depuis le cache de prédictions de ``mlrp run``, et écrit le résultat en CSV.
 """
 

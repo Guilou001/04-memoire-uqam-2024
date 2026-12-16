@@ -1,0 +1,4 @@
+warm_start,premier_mois_inverse,premiere_prevision,derniere_prevision,iterations_avant_backtest,iterations_avant_backtest_apres_inversion,classes_comparees,classes_modifiees,mois_compares,mois_avec_changement_de_classe,mois_avec_changement_de_portefeuille,achats_remplaces,ventes_a_decouvert_remplacees
+True,2008-02-01,2008-01-01,2008-01-01,44,40,50,18,1,1,1,7,3
+True,2020-01-01,2008-01-01,2019-12-01,44,38,7200,1833,144,142,138,408,430
+False,2008-02-01,2008-01-01,2008-01-01,44,40,50,0,1,0,0,0,0

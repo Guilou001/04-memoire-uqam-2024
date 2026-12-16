@@ -1,0 +1,17 @@
+country,model,n_months,all_tied,long_cutoff_tied,short_cutoff_tied,either_cutoff_tied,cagr_pct,reversed_cagr_pct,positive_long_only,positive_short_only
+usa,ridge_regressor,192,0,0,0,0,-0.92380663,-0.92380663,149,30
+usa,xgboost_regressor,192,0,126,153,176,-0.57755893,-1.74860579,106,23
+usa,ada_boost_regressor,192,0,88,86,135,0.44971028,-0.09759586,143,3
+usa,extra_trees_regressor,192,192,192,192,192,6.94971515,-7.33181103,192,0
+usa,logistic_regression_classifier,192,139,192,191,192,6.71245880,-6.34175512,87,52
+usa,xgboost_classifier,192,3,188,187,192,4.88067289,-4.36141203,2,1
+usa,hist_gradient_boosting_classifier,192,29,191,182,192,7.41650689,-3.88804813,26,3
+usa,extra_trees_classifier,192,181,190,192,192,5.60645650,-7.36562419,142,39
+canada,ridge_regressor,192,0,0,0,0,-6.62331362,-6.62331362,104,71
+canada,xgboost_regressor,192,0,0,0,0,5.63113565,5.63113565,16,3
+canada,ada_boost_regressor,192,0,70,100,134,1.31592195,0.19616844,65,21
+canada,extra_trees_regressor,192,192,192,192,192,-3.54018220,0.80954945,192,0
+canada,logistic_regression_classifier,192,142,190,191,192,-2.92543775,-0.84808885,89,53
+canada,xgboost_classifier,192,98,190,191,192,-1.47668254,2.24826642,98,0
+canada,hist_gradient_boosting_classifier,192,104,192,190,192,-1.58052240,2.51440562,84,20
+canada,extra_trees_classifier,192,192,192,192,192,-3.54018220,0.80954945,184,8

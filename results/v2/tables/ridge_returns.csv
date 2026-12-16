@@ -1,0 +1,5 @@
+signe_ventes,derive,calendrier,prises_de_position,seances,tcac_pct
+1,1-r,legacy,126,4027,19.33347473
+-1,1-r,legacy,126,4027,-0.59685598
+-1,1+r,legacy,126,4027,-0.64622880
+-1,1+r,next_trading_day,192,4027,-0.92380663
