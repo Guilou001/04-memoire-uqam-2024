@@ -1,0 +1,15 @@
+pays,modele,tableau,titres,mois,previsions,r2_moyen_par_titre,r2_groupe_archive,r2_memoire,concordance_r2,signes_corrects,proportion_correcte_moyenne_par_titre,sp_memoire,concordance_sp,pt_statistique_moyenne_par_titre,pt_valeur_p_moyenne_par_titre,pt_memoire,concordance_pt_avec_moyenne_p
+canada,ridge_regressor,4.1,49,193,9457,-1.17928897415232,-0.565082869447668,-1.18,True,,,,,,,,
+canada,xgboost_regressor,4.1,49,193,9457,-0.24812385356795,-0.14643699187338,-0.25,True,,,,,,,,
+canada,extra_trees_regressor,4.1,49,193,9457,-0.00617455699057505,-0.0019600583676722,-0.01,True,,,,,,,,
+canada,logistic_regression_classifier,4.2,49,193,9457,,,,,5335,0.564132388706778,0.56,True,1.59242226867995,0.127736829512473,0.13,True
+canada,xgboost_classifier,4.2,49,193,9457,,,,,5400,0.571005604314265,0.57,True,1.68577813864627,0.184987749706704,0.18,True
+canada,hist_gradient_boosting_classifier,4.2,49,193,9457,,,,,6198,0.655387543618484,0.66,True,4.43877642332279,0.0101685446750013,0.01,True
+canada,extra_trees_classifier,4.2,49,193,9457,,,,,5303,0.560748651792323,0.56,True,1.32726988784133,0.198032237491374,0.2,True
+usa,ridge_regressor,4.1,50,193,9650,-0.391459880751126,-0.281152100396859,-0.39,True,,,,,,,,
+usa,xgboost_regressor,4.1,50,193,9650,-0.214583432121479,-0.193224995449922,-0.21,True,,,,,,,,
+usa,extra_trees_regressor,4.1,50,193,9650,-0.0069356088634667,-0.0028494898056388,-0.01,True,,,,,,,,
+usa,logistic_regression_classifier,4.2,50,193,9650,,,,,5617,0.582072538860103,0.58,True,1.73752743872508,0.106032016247251,0.11,True
+usa,xgboost_classifier,4.2,50,193,9650,,,,,4966,0.514611398963731,0.51,True,-0.0551790658935697,0.517094644809607,0.52,True
+usa,hist_gradient_boosting_classifier,4.2,50,193,9650,,,,,4985,0.516580310880829,0.52,True,-0.118350910558332,0.529430505510937,0.52,False
+usa,extra_trees_classifier,4.2,50,193,9650,,,,,4973,0.515336787564767,0.51,False,-0.767863435511345,0.719862155006092,0.72,True

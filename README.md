@@ -1,167 +1,182 @@
-# Quelle action va monter le plus le mois prochain ?
+# Évaluation empirique d’actifs canadiens par l’apprentissage automatique
 
-Tu as deviné que ta carte Fusée allait prendre de la valeur. Un mois plus tard, elle vaut deux billes de plus. Pourtant, quand tu vides tes poches, **il te manque trois billes**. Où sont-elles passées ?
+**Guillaume Vaudescal · Mémoire de maîtrise en économique · Université du Québec à Montréal · Décembre 2024**
 
-Dans mon mémoire de maîtrise en économique à l’UQAM, j’ai voulu savoir si un ordinateur pouvait choisir les bonnes actions au Canada et aux États-Unis. Pour comprendre ce que j’ai trouvé en vérifiant mes calculs, il suffit de deux cartes.
+[Mémoire intégral](reports/Vaudescal_2024_memoire_UQAM.pdf) · [Résumé déposé](reports/Vaudescal_2024_resume.pdf) · [Douze figures du mémoire](reports/figures/README.md) · [Synthèse en PDF](rapport/rapport.pdf) · [Vérification des résultats](docs/AUDIT_2026-12-16.md)
 
-[Mémoire de 2024](reports/Vaudescal_2024_memoire_UQAM.pdf) · [Résumé original](reports/Vaudescal_2024_resume.pdf) · [Les 12 figures du mémoire](reports/figures/README.md) · [Audit et références](docs/AUDIT_2026-12-16.md) · [L’histoire en PDF](rapport/rapport.pdf)
+Dans ce mémoire, nous nous sommes intéressés à la prévision des rendements mensuels des actions canadiennes à partir de données financières et macroéconomiques. Plus précisément, dans quelle mesure les modèles qui prévoient le mieux les rendements permettent-ils également de constituer les portefeuilles les plus rentables ?
 
-[![Tests Python](https://github.com/Guilou001/04-memoire-uqam-2024/actions/workflows/ci.yml/badge.svg)](https://github.com/Guilou001/04-memoire-uqam-2024/actions/workflows/ci.yml)
+Cette distinction est importante pour un gestionnaire de portefeuille. En effet, celui-ci peut anticiper une hausse du cours de deux actions et avoir raison dans les deux cas. Toutefois, s’il doit privilégier l’une d’entre elles, il lui importe également de savoir laquelle des deux offrira le rendement le plus élevé.
 
-## La carte qu’il faut rendre
+Au Canada, le modèle qui prévoit le mieux les hausses et les baisses obtient un rendement annuel de 5,88 % dans le mémoire. Un modèle moins précis rapporte 8,96 %. En reprenant les calculs en 2026, nous avons relevé des erreurs dans le traitement des ventes à découvert et dans les dates des prévisions. **La surperformance rapportée en 2024 ne permet donc pas de conclure que les modèles auraient permis de choisir les titres à l’avance.**
 
-On joue aux cartes à la récré. Une Fusée coûte dix billes. Une Planète aussi.
+## Dans quelle mesure les résultats américains s’appliquent-ils au Canada ?
 
-Je te prête ma Planète. Tu peux l’échanger comme tu veux, à condition de me rendre une carte Planète dans un mois. Tu échanges la mienne contre dix billes. Avec ces dix billes, tu achètes la Fusée.
+Une partie des études recensées au [chapitre 1](reports/Vaudescal_2024_memoire_UQAM.pdf#page=15) porte sur les actions américaines. Les auteurs ne cherchent toutefois pas tous à prévoir la même chose.
 
-![Au départ, chaque carte coûte dix billes. Un mois plus tard, la Fusée en vaut douze et la Planète quinze.](results/v2/figures/recit/cartes.png)
+[Gu, Kelly et Xiu (2020)](https://academic.oup.com/rfs/article/33/5/2223/5758276) étudient la prévision des rendements excédentaires, soit les rendements obtenus au-delà du taux sans risque. Ils montrent notamment l’intérêt de tenir compte des relations non linéaires entre les caractéristiques des entreprises et les rendements. Pour leur part, [Krauss, Do et Huck (2017)](https://www.sciencedirect.com/science/article/abs/pii/S0377221716308657) cherchent à déterminer quelles actions du S&P 500 feront mieux que le marché dès le lendemain.
 
-Un mois passe. Tu revends ta Fusée et tu reçois douze billes. Tu vas chercher une Planète pour me la rendre. Le marchand en veut quinze.
+Dans les travaux que nous avions recensés en 2024, la prévision mensuelle des rendements d’actions canadiennes à partir d’un grand nombre d’indicateurs économiques canadiens demeurait relativement peu étudiée. Nous avons donc appliqué les mêmes méthodes aux deux pays, en utilisant les données économiques propres à chacun.
 
-![Douze billes dans ta poche, quinze pour racheter la Planète. Les trois places vides montrent ce qui manque.](results/v2/figures/recit/billes.png)
+Cette comparaison nous permet d’étudier dans quelle mesure le choix du modèle et la façon de constituer les portefeuilles influencent les résultats d’un pays à l’autre. L’apport des données macroéconomiques prises séparément restait à mesurer. Nous reprenons cette question dans le [prolongement du mémoire](https://github.com/Guilou001/05-memoire-2.0).
 
-Tu avais vu juste pour la Fusée. Mais la Planète a pris encore plus de valeur. **Pour gagner, il fallait que ta Fusée monte plus que ma Planète.**
+## De la prévision des rendements à la constitution des portefeuilles
 
-## Et si on jouait avec des entreprises ?
+Pour chaque titre, nous avons utilisé ses rendements passés ainsi que des indicateurs de l’activité économique, des prix, de l’emploi et des taux d’intérêt. Les données mensuelles proviennent de la [base canadienne LCDMA](https://www.stevanovic.uqam.ca/DS_LCMD.html) et de la [base américaine FRED-MD](https://www.stlouisfed.org/research/economists/mccracken/fred-databases).
 
-Une action, c’est une toute petite part d’une entreprise. Comme les cartes, les actions ont un prix qui change. On peut aussi emprunter une action, la vendre et la racheter plus tard pour la rendre. C’est ce qu’on appelle une **vente à découvert**.
+Le mémoire présente une sélection de 50 titres par pays. Les [fichiers de 2024](results/archive_2024/) contiennent 50 titres américains et 49 titres canadiens distincts. Au Canada, le code retenait deux fois Enbridge et incluait un fonds négocié en Bourse, le XIU.
 
-J’ai fait jouer huit programmes à ce jeu. Pour apprendre, chacun a regardé des années d’exemples. Il cherchait ce qui se répétait. Quand les taux d’intérêt baissaient, par exemple, quelles actions prenaient de la valeur ?
+Nous avons d’abord cherché à prévoir la valeur du rendement de chaque titre. Cet exercice de **régression** permet de classer les titres selon le rendement prévu. En **classification**, nous avons plutôt cherché à déterminer si le rendement serait positif.
 
-Je leur ai aussi montré les prix passés des actions et des chiffres sur l’emploi. Quatre programmes estimaient combien chaque action allait gagner ou perdre. Les quatre autres devaient simplement dire si elle allait monter.
+Une position longue consiste à acheter un titre. Une position courte consiste à emprunter un titre, à le vendre, puis à le racheter pour le rendre. Dans le deuxième cas, une baisse du prix procure un gain au portefeuille.
 
-![Dans la simulation de 2026, le programme achète les dix premières actions du classement, en laisse trente de côté et vend les dix dernières à découvert.](results/v2/figures/recit/classement.png)
+Pour les régressions, nous avons retenu deux règles de classement. La première consiste à acheter les dix premiers titres et à vendre à découvert les dix derniers. La deuxième étend la sélection à vingt titres de chaque côté. Une troisième règle consiste à acheter les titres dont le rendement prévu est positif et à vendre les autres à découvert. Cette dernière règle s’applique également aux modèles de classification.
 
-Dans ma simulation de 2026, chaque programme classe 50 actions par pays, tous les mois. C’est le jeu du « top 10 ». Les dix premières jouent le rôle de la Fusée. Les dix dernières jouent celui de la Planète.
+![Rendements de Ridge selon les trois règles de sélection au Canada et aux États-Unis, calcul historique de 2024.](results/v2/figures/memoire/signaux.png)
 
-En 2024, j’avais aussi essayé une autre règle. J’achetais toutes les actions pour lesquelles le programme prévoyait une hausse et je vendais les autres à découvert. Voici ce que j’avais obtenu.
+À prévisions identiques, le classement des stratégies varie selon le pays. Pour Ridge, le rendement publié le plus élevé est obtenu avec dix titres de chaque côté au Canada (16,51 %) et vingt aux États-Unis (14,25 %). Ces chiffres conservent les conventions de calcul du mémoire.
 
-![Figure 4.2 du mémoire, page 47. Valeur des portefeuilles selon la hausse ou la baisse prévue, au Canada à gauche et aux États-Unis à droite.](reports/figures/figure-4-2.png)
+## Résultats des modèles de régression
 
-Chaque courbe suit la valeur d’un panier d’actions, qu’on appelle un **portefeuille**. Sur cette échelle logarithmique, une courbe au-dessus de zéro indique qu’on a plus d’argent qu’au départ. Ces courbes reprennent le calcul de 2024. Pour les comprendre, revenons aux billes.
+La période d’entraînement initiale du mémoire s’étend de janvier 2000 à décembre 2007. Nous avons ensuite élargi l’échantillon d’entraînement à mesure que de nouvelles observations s’ajoutaient. Les fichiers comptent 193 dates de prévision, de janvier 2008 à janvier 2024. La dernière séance utilisée pour les portefeuilles se situe en décembre 2023.
 
-## Comment une perte de trois billes est devenue un gain de sept
+Pour déterminer si les prévisions sont plus précises que la moyenne historique de chaque titre, nous avons comparé les erreurs au carré des deux méthodes. Le coefficient de détermination hors échantillon (R²) est positif lorsque le modèle réduit ces erreurs. Un coefficient négatif indique que la moyenne historique fait mieux.
 
-Reprenons les cartes. La Fusée a gagné deux billes et la Planète cinq. Mon programme additionnait les deux hausses. Il annonçait donc un gain de **2 + 5 = 7 billes**.
+Le [tableau 4.1, p. 40](reports/Vaudescal_2024_memoire_UQAM.pdf#page=48) compare Ridge, une régression linéaire qui limite l’ampleur des coefficients, à trois modèles qui combinent plusieurs arbres de décision. Un arbre répartit les observations en groupes selon les valeurs des variables explicatives. Extra Trees combine des arbres construits en partie au hasard. AdaBoost et XGBoost construisent les arbres successivement, en tenant compte des erreurs précédentes.
 
-Or, la Planète, il faut la racheter. Les cinq billes de plus sortent de ta poche. Le vrai résultat du jeu est **2 − 5 = −3 billes**.
+![R² moyen par titre et rendement annualisé des portefeuilles de dix achats et dix ventes. Les archives permettent de vérifier trois des quatre régressions.](results/v2/figures/memoire/regression.png)
 
-Quel écart cette erreur fait-elle avec de vraies actions ? J’ai repris les choix d’un des huit programmes, appelé Ridge, aux États-Unis. J’ai gardé les mêmes actions, dans les mêmes proportions et aux mêmes dates. J’ai changé un seul signe dans le calcul.
+Dans les deux pays, les quatre R² du tableau sont négatifs. Extra Trees présente le R² le moins négatif (−0,01 après arrondi). Pour comparer les portefeuilles, nous utilisons le taux de croissance annuel composé, soit le rendement annuel constant qui aurait donné la même valeur finale. Au Canada, avec dix achats et dix ventes, ce taux est plus élevé pour Ridge (16,51 %) que pour Extra Trees (10,99 %). Aux États-Unis, Extra Trees arrive en tête selon les deux critères, avec un rendement publié de 14,56 %.
 
-![Avec 100 dollars américains au départ, la courbe qui additionne les deux rendements finit à 1 687,94 dollars. Celle qui soustrait le rendement des actions vendues finit à 90,87 dollars.](results/v2/figures/recit/ridge.png)
-
-Au bout de seize ans, le premier calcul affiche 1 687,94 $ US. Une fois le signe corrigé, il reste **90,87 $ US** sur les 100 $ US de départ. Le rendement annuel composé passe de 19,33 % à −0,60 % avant frais. J’ai recalculé ces deux taux sur la même durée en années civiles.
+Ces R² représentent la moyenne des coefficients calculés titre par titre. La [vérification des tableaux](results/v2/tables/thesis_tables.csv) montre qu’ils sont exprimés sans unité, malgré la mention de pourcentage dans le mémoire. Les fichiers individuels d’AdaBoost ne figurent pas dans l’archive.
 
 <details>
-<summary>Que se passe-t-il si la Bourse est fermée le premier du mois ?</summary>
+<summary>Figure 4.1 du mémoire. Évolution des portefeuilles selon les trois règles de sélection</summary>
 
-Deux autres erreurs changent le résultat. Quand le prix d’une action montait, le calcul réduisait sa part dans le portefeuille avant de ramener le total à 100 %. Après le premier achat, le programme sautait aussi le rééquilibrage du mois si la Bourse était fermée le premier jour.
+![Figure 4.1, page 43. Chaque rangée présente une règle de sélection. Le Canada apparaît à gauche et les États-Unis à droite.](reports/figures/figure-4-1.png)
 
-| Changements successifs pour Ridge aux États-Unis | Mois de transaction | Rendement annuel composé |
+L’ordonnée représente le logarithme de la valeur du portefeuille, ramenée à un au départ. Une valeur de zéro indique donc que le portefeuille a retrouvé sa mise initiale. Les courbes conservent le calcul de 2024.
+
+</details>
+
+## Résultats des modèles de classification
+
+Lorsque l’on s’intéresse uniquement à la direction du rendement, on peut calculer la proportion de hausses et de baisses correctement prévues. Dans le [tableau 4.2, p. 45](reports/Vaudescal_2024_memoire_UQAM.pdf#page=53), nous avons comparé la régression logistique, qui estime la probabilité d’une hausse, à trois méthodes fondées sur des arbres.
+
+![Proportion de signes correctement prévus et rendement du portefeuille associé pour les quatre modèles de classification.](results/v2/figures/memoire/classification.png)
+
+Au Canada, Hist Gradient Boosting prévoit correctement le signe de 6 198 rendements sur 9 457 (65,54 %). La régression logistique en prévoit moins (56,41 %). Cependant, le rendement annualisé publié de cette dernière est plus élevé (8,96 % comparativement à 5,88 %).
+
+On retrouve une distinction semblable aux États-Unis. La régression logistique obtient le meilleur taux de bonnes prévisions (58,21 %), alors que le portefeuille associé à XGBoost affiche le rendement publié le plus élevé (11,36 %).
+
+![Figure 4.2, page 47. Valeur des portefeuilles constitués selon le signe prévu au Canada et aux États-Unis. Calcul de 2024, en logarithme de la valeur cumulée.](reports/figures/figure-4-2.png)
+
+En effet, une hausse de 1 % et une hausse de 10 % comptent chacune pour une bonne prévision si le modèle avait anticipé une hausse. Leur contribution au rendement du portefeuille diffère. À cela s’ajoute ici l’erreur de calcul des positions courtes, que nous quantifions ci-dessous.
+
+## Quelles variables contribuent aux prévisions ?
+
+Afin de comprendre les résultats du modèle Hist Gradient Boosting, nous avons utilisé la méthode [SHAP, proposée par Lundberg et Lee (2017)](https://papers.nips.cc/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Paper.pdf). Celle-ci attribue à chaque variable une part de l’écart entre la prévision du modèle et sa valeur de référence.
+
+![Figure 4.3, page 50. Contribution moyenne en valeur absolue des variables aux prévisions de Hist Gradient Boosting, d’abord au Canada puis aux États-Unis.](reports/figures/figure-4-3-ab.png)
+
+Au Canada, on observe que le cours le plus bas du mois et le cours de clôture de la Bourse de Toronto occupent les deux premiers rangs. Aux États-Unis, les prix à la production des biens finis et le nombre de personnes au chômage depuis 15 à 26 semaines ressortent davantage.
+
+La longueur des barres mesure l’importance moyenne de chaque contribution, indépendamment de son signe. Elle ne permet pas d’établir un lien de causalité. Pour juger de l’utilité de ces variables en prévision, il faut également déterminer à quelle date elles étaient disponibles.
+
+## Vérification du calendrier des prévisions en 2026
+
+Prenons le portefeuille canadien constitué le 2 janvier 2008. Le rendement que le modèle cherchait à prévoir portait sur le mois de décembre, déjà écoulé. Le premier rendement du portefeuille constitué le 2 janvier était celui du 3 janvier.
+
+![Dates du rendement visé, de la prise de position et de la publication du cours de clôture de Toronto en janvier 2008.](results/v2/figures/memoire/calendrier.png)
+
+De plus, la variation de l’indice de Toronto inscrite au 1er janvier tenait déjà compte du cours de clôture du 31 janvier. Nous avons retrouvé cette correspondance pour les [192 mois de la simulation](results/v2/tables/information_dates.csv). Ainsi, une variable qui contribuait fortement aux prévisions n’était pas encore observable au moment de constituer le portefeuille.
+
+Enfin, certains mois utilisés pour évaluer les modèles avaient également servi à choisir leurs paramètres. Pour mesurer la performance hors échantillon, il faut réserver à l’évaluation des observations qui n’ont pas servi à ce choix.
+
+## Quelle est l’incidence du calcul des positions courtes ?
+
+Les équations du mémoire attribuent un poids négatif aux positions courtes. Dans le [programme de 2024](src/ml_returns_pred/compute_strategy_returns/strategy_returns_calculator.py#L125-L145), les rendements des deux groupes de titres étaient toutefois additionnés.
+
+Supposons que les titres achetés progressent de 2 % et ceux vendus à découvert de 5 %. Pour un dollar acheté et un dollar vendu par dollar de capital, le portefeuille perd 3 % avant frais. Le calcul initial lui attribuait un gain de 7 %.
+
+![Portefeuille Ridge américain. Valeur de 100 dollars américains selon le calcul de 2024 et après correction du seul signe des ventes à découvert.](results/v2/figures/memoire/ridge.png)
+
+Pour le portefeuille américain de Ridge, nous avons conservé les mêmes titres, dans les mêmes proportions et aux mêmes dates. En corrigeant uniquement le signe des positions courtes, la [valeur finale de 100 $ US](results/v2/tables/ridge_capital.csv) passe de 1 687,94 $ US à 90,87 $ US.
+
+| Calculs successifs sur les mêmes 4 027 séances | Rééquilibrages | Rendement annuel composé |
 |---|---:|---:|
-| Calcul de départ, avec l’addition | 126 | 19,33 % |
-| Je soustrais le rendement des actions vendues | 126 | −0,60 % |
-| Je tiens aussi compte de la variation des poids | 126 | −0,65 % |
-| Je passe les ordres dès la première séance du mois | 192 | −0,92 % |
+| Addition des rendements, avec la durée en années civiles | 126 | 19,33 % |
+| Soustraction du rendement des titres vendus | 126 | −0,60 % |
+| Correction de la variation des poids avec les cours | 126 | −0,65 % |
+| Rééquilibrage dès la première séance du mois | 192 | −0,92 % |
 
-[Suivre les 100 $ US mois par mois](results/v2/tables/ridge_capital.csv) · [Comparer les quatre calculs](results/v2/tables/ridge_returns.csv) · [Lire le code](scripts/check_ridge_returns.py)
+Le mémoire indiquait 12,97 % pour Ridge aux États-Unis. Le programme divisait le nombre de jours civils par 252. Pour les [quatre calculs](results/v2/tables/ridge_returns.csv), nous avons utilisé 365,25 jours par année.
 
-</details>
+## Dans quelle mesure les résultats dépendent-ils du classement ?
 
-## Est-ce qu’on connaissait déjà la réponse ?
+Dans le mémoire, les modèles de classification regroupaient les titres selon le signe prévu. Lors de la réplication de 2026, nous avons également imposé dix achats et dix ventes à ces modèles. Si quinze titres obtiennent la même prévision en tête du classement, lesquels faut-il retenir ?
 
-Retourne au dessin des deux cartes. Cache la colonne de droite avec ta main. Laquelle choisis-tu ? Maintenant, enlève ta main. Le choix est tout de suite plus facile.
+![Sur les seize portefeuilles de la réplication, dix changent de signe lorsque l’ordre des titres à égalité est inversé.](results/v2/figures/ordre_des_titres.png)
 
-Le programme aussi doit choisir avant de voir les prix de fin de mois. Regarde ce qui se passe au Canada en janvier 2008.
+En inversant uniquement l’ordre des colonnes, le rendement annualisé de Hist Gradient Boosting aux États-Unis passe de 7,42 % à −3,89 %. Les cours et les prévisions de chaque titre demeurent les mêmes. Dans [dix cas sur seize](results/v2/tables/rank_order.csv), le rendement change de signe.
 
-![Le portefeuille achète le 2 janvier et commence à gagner ou perdre le 3. La cible concerne décembre, tandis qu’un des indices fournis au programme utilise déjà la clôture du 31 janvier.](results/v2/figures/recit/calendrier.png)
+![Meilleur rendement de la règle des dix achats et dix ventes dans l’ordre initial et rendement du portefeuille équipondéré, avant frais.](results/v2/figures/memoire/comparaison.png)
 
-**Le programme répond à une question sur décembre.** Le 2 janvier, le mois de décembre est terminé. Ce qui nous intéresse, c’est ce qu’on gagnera après avoir acheté les actions.
+Dans cette réplication, le portefeuille équipondéré, qui investit la même somme dans chacune des 50 actions, rapporte davantage dans les deux pays. Cette comparaison concerne la règle des dix achats et dix ventes. Les positions courtes réduisent l’exposition nette aux actions, ce qui limite la portée d’une comparaison fondée sur le seul rendement.
 
-**Un des indices vient du futur.** La ligne du 1er janvier contient déjà la variation de la Bourse de Toronto jusqu’au 31 janvier. J’ai retrouvé ce décalage [pendant les 192 mois étudiés](results/v2/tables/information_dates.csv).
+## Du mémoire de 2024 à la nouvelle étude
 
-![Figure 4.3 du mémoire, page 50. Les deux premières barres du graphique de gauche correspondent au plus bas et à la clôture de la Bourse de Toronto.](reports/figures/figure-4-3-ab.png)
+Dans la [conclusion du mémoire, p. 53](reports/Vaudescal_2024_memoire_UQAM.pdf#page=61), nous proposions d’ajouter le momentum, soit la tendance d’un titre à poursuivre sa progression ou son recul récent. Nous soulevions également la question du coût des opérations.
 
-Plus une barre est longue, plus le programme s’appuie sur cet indice pour répondre. À gauche, le cours de clôture de Toronto arrive deuxième. Même un indice très utile arrive trop tard si on doit attendre la fin du mois pour le connaître.
+> Enfin, on pourrait intégrer des coûts de transaction pour un réalisme accru de nos stratégies.
 
-## Et si on changeait juste l’ordre des cartes ?
-
-Le programme dit « Ça monte » pour les deux cartes. Elles sont à égalité. Pour les départager, on décide d’acheter la première carte posée sur la table et d’emprunter la seconde pour la vendre.
-
-![Fusée en premier, on reçoit douze billes et on en dépense quinze. Planète en premier, on en reçoit quinze et on en dépense douze.](results/v2/figures/recit/egalite.png)
-
-On a seulement échangé la place des cartes. On vient de passer d’une perte de trois billes à un gain de trois billes.
-
-Dans ma simulation de 2026, si quinze actions arrivent à égalité en tête, le programme retient les dix qui apparaissent en premier dans le fichier. J’ai inversé l’ordre des actions en gardant les mêmes prix et les mêmes prévisions pour chacune.
-
-![Rendements annuels composés des huit modèles par pays. Quand on inverse l’ordre du fichier, dix des seize rendements changent de signe.](results/v2/figures/ordre_des_titres.png)
-
-**Dix résultats sur seize passent d’un gain à une perte ou l’inverse.** Aux États-Unis, le classifieur Hist Gradient Boosting passe de 7,42 % à −3,89 % par an. Au Canada, la régression XGBoost reste à 5,63 %. [Voir les seize comparaisons](results/v2/tables/rank_order.csv).
-
-## Et si on achetait un peu de tout ?
-
-Imaginons que tu gardes les 50 actions et que tu mettes autant d’argent dans chacune. Comment t’en sors-tu face au meilleur des huit programmes ?
-
-![De 2008 à 2023, les 50 actions rapportent 11,45 % par an au Canada et 10,79 % aux États-Unis. Le meilleur top 10 rapporte respectivement 5,63 % et 7,42 %.](results/v2/figures/recit/comparaison.png)
-
-Entre le 2 janvier 2008 et le 29 décembre 2023, acheter les 50 actions rapporte davantage dans les deux pays. La comparaison porte sur la [règle du top 10 dans l’ordre initial du fichier](results/v2/metrics.csv), avant frais.
-
-Les deux joueurs prennent des risques différents. Si toutes les actions montent ensemble, celui qui les détient toutes en profite. Celui qui doit en rendre dix devra aussi les racheter plus cher.
-
-**Mes programmes savaient-ils choisir les bonnes actions à l’avance ?** Avec les résultats de 2024, je ne peux pas le dire. Il faut refaire la partie.
-
-## Comment refaire la partie ?
-
-Je cacherais les prix du mois prochain. Je noterais les règles et les choix du programme avant de retourner les cartes. Si trois cartes se disputaient la dernière place, je partagerais la mise en trois parts égales. Et je compterais les billes une fois la carte rendue.
-
-Dans **ce dépôt 04**, je conserve le [mémoire](reports/Vaudescal_2024_memoire_UQAM.pdf), le [code de 2024](src/ml_returns_pred/) et les [résultats d’origine](results/archive_2024/). La [version de 2026](src/mlrp/) sert à reproduire les calculs et à mesurer l’effet de chaque erreur.
-
-Dans [le projet 05, Mémoire 2.0](https://github.com/Guilou001/05-memoire-2.0), je reprends la question avec de nouvelles règles. Le programme vise le mois suivant, soustrait le rendement des actions vendues à découvert et choisit ses réglages avant le début du test. Il reste à traiter les égalités à la limite du classement.
+Nous reprenons ces deux propositions dans [Mémoire 2.0](https://github.com/Guilou001/05-memoire-2.0). Nous y comparons également chaque modèle à sa propre version estimée uniquement à partir des cours. Cette comparaison permet de mesurer ce que l’ajout des données économiques change à la précision des prévisions et au rendement après frais.
 
 <details>
-<summary>Retour au mémoire en trois graphiques, de 2008 à 2023</summary>
+<summary>Résultats du mémoire par sous-période</summary>
 
-Suis la courbe bleue à gauche, celle du modèle XGBoost au Canada. Elle plonge pendant la crise financière, remonte, puis chute de nouveau au début de 2020. Chaque graphique repart de zéro. Les échelles changent et les trois figures gardent l’erreur de signe de 2024.
+Les trois figures suivantes reprennent la règle du signe. Chaque période commence avec la même mise. Les échelles diffèrent d’une figure à l’autre et le calcul des positions courtes demeure celui du mémoire.
 
-![Figure B.1, page 60. De 2008 à 2011, la courbe bleue chute pendant la crise financière et repasse au-dessus de la mise de départ.](reports/figures/figure-b-1.png)
+![Figure B.1, page 60. De janvier 2008 à décembre 2011, période comprenant la crise financière.](reports/figures/figure-b-1.png)
 
-![Figure B.2, page 61. De 2012 à 2019, la courbe bleue canadienne progresse et rejoint la courbe orange en fin de période.](reports/figures/figure-b-2.png)
+![Figure B.2, page 61. De janvier 2012 à décembre 2019, avant la pandémie.](reports/figures/figure-b-2.png)
 
-![Figure B.3, page 62. De 2020 à 2023, la courbe bleue chute au début de 2020 puis dépasse les autres courbes canadiennes.](reports/figures/figure-b-3.png)
+![Figure B.3, page 62. De janvier 2020 à décembre 2023, période comprenant la chute de mars 2020.](reports/figures/figure-b-3.png)
 
-[Explorer les douze figures avec leurs numéros de page](reports/figures/README.md)
+[Consulter les douze figures originales](reports/figures/README.md)
 
 </details>
 
-## Pour vérifier les résultats
+## Reproduire les résultats
 
-L’[audit méthodologique](docs/AUDIT_2026-12-16.md) explique aussi comment certains mois ont servi à la fois au réglage et à l’évaluation des modèles. Dans la simulation de 2026, inverser les étiquettes « hausse » et « baisse » à partir de 2020 change [138 des 144 portefeuilles antérieurs](results/v2/tables/warm_start.csv) du classifieur américain Hist Gradient Boosting.
+Le [code de 2024](src/ml_returns_pred/) et les [résultats archivés](results/archive_2024/) conservent les calculs du mémoire. La [réplication de 2026](src/mlrp/) permet d’isoler les effets des différentes conventions. Nous avons réestimé Ridge aux États-Unis et effectué des vérifications ciblées pour les autres modèles.
 
-J’ai réestimé Ridge aux États-Unis et contrôlé les autres modèles à partir des séries enregistrées et d’expériences ciblées. Les tests recalculent sept mesures de performance sur 384 séries quotidiennes. [Dix des 21 séries américaines comparables](results/v2/tables/archive_parity.csv) concordent avec les archives de 2024 en mode historique.
-
-Avec Python 3.12 et [uv](https://docs.astral.sh/uv/), ces commandes vérifient les séries et redessinent les graphiques de 2026 sans télécharger de cours boursiers.
+Avec Python 3.12 et [uv](https://docs.astral.sh/uv/), les commandes suivantes vérifient les archives et produisent les graphiques sans télécharger de nouveaux cours.
 
 ```bash
 uv sync --locked --all-extras
 uv run pytest
+uv run python scripts/check_thesis_tables.py
 uv run python scripts/check_archive_parity.py
 uv run python scripts/plot_rank_order.py
-uv run python scripts/plot_story.py
+uv run python scripts/plot_thesis.py
 ```
 
-[Obtenir les données](data/raw_data/README.md) · [Reproduire les calculs](docs/REPRODUCTION.md)
+Le [guide de réplication](docs/REPRODUCTION.md) décrit les données requises pour réestimer les modèles. L’[audit méthodologique](docs/AUDIT_2026-12-16.md) précise les écarts entre les archives et les tableaux, dont l’interprétation des valeurs p du tableau 4.2.
+
+[![Tests Python](https://github.com/Guilou001/04-memoire-uqam-2024/actions/workflows/ci.yml/badge.svg)](https://github.com/Guilou001/04-memoire-uqam-2024/actions/workflows/ci.yml)
 
 <details>
 <summary>English summary</summary>
 
-Imagine borrowing a card worth ten marbles and trading it for another card of equal value. A month later, your card is worth twelve. Replacing the borrowed card costs fifteen. You were right that your card would rise in value, yet you lost three marbles.
+This 2024 UQAM master’s thesis studies monthly stock returns in Canada and the United States. We compared forecasts of return magnitudes and directions, then examined how the choice of securities affected portfolio performance. In Canada, the model with the highest directional accuracy differed from the one with the highest reported portfolio return.
 
-My 2024 MSc thesis at UQAM compared eight models for Canadian and US stock returns. The code added the returns of stocks sold short. Subtracting them reduced the US Ridge portfolio’s compound annual return from 19.33% to −0.60%. Timing errors and ties also make it impossible to conclude that the models could pick winners in advance.
+A subsequent review identified errors in the timing of forecasts, the availability of predictors and the sign of short positions. The original results therefore cannot establish out-of-sample profitability. A separate study revisits the question using chronological validation, trading costs and a comparison with price-only models.
 
 </details>
 
 ## Crédits et citation
 
-Guillaume Vaudescal, *Évaluation empirique d'actifs canadiens par l'apprentissage automatique*, UQAM, décembre 2024. Thomas Vaudescal a conçu l’infrastructure initiale du programme, notamment la lecture des configurations, la gestion des fichiers et la structure des modules.
+Guillaume Vaudescal, *Évaluation empirique d’actifs canadiens par l’apprentissage automatique*, UQAM, décembre 2024. Thomas Vaudescal a conçu l’infrastructure initiale du programme, notamment la lecture des configurations, la gestion des fichiers et la structure des modules.
 
-Les cours proviennent de Yahoo Finance et les données macroéconomiques de [LCDMA](https://www.stevanovic.uqam.ca/DS_LCMD.html) et de [FRED-MD](https://www.stlouisfed.org/research/economists/mccracken/fred-databases). Le [code est sous licence MIT](LICENSE). Le mémoire et ses figures sont sous [licence CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Citer ce travail](CITATION.cff).
+Les cours proviennent de Yahoo Finance. Le [code est sous licence MIT](LICENSE). Le mémoire et ses figures sont sous [licence CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Citer ce travail](CITATION.cff).
