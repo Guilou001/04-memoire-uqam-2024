@@ -67,3 +67,23 @@ def test_short_price_increase_costs_money_after_the_trade():
     result = strategy_returns(buy, sell, prices, mode="corrected")
     assert result.returns.index.equals(dates[2:])
     assert result.returns.tolist() == pytest.approx([0.0, -0.03])
+
+
+def test_ridge_capital_matches_archive_and_annualized_returns():
+    """Rapproche les clôtures mensuelles de l’archive quotidienne et vérifie les deux taux annuels."""
+    archive = RESULTS_DIR.parent / "archive_2024/usa/2008-01 à 2024-01/Top 10/ridge_regressor_strategy_returns.csv.gz"
+    daily = pd.read_csv(archive, index_col="Date", parse_dates=True)["Portfolio_Returns"]
+    tables = RESULTS_DIR / "tables"
+    capital = pd.read_csv(tables / "ridge_capital.csv", index_col="date", parse_dates=True)
+    assert list(capital) == ["addition_usd", "soustraction_usd"]
+    assert capital.iloc[0].eq(100).all() and (capital > 0).all().all()
+    last_days = daily.index.to_series().resample("ME").max()
+    assert capital.index.equals(daily.index[:1].append(pd.DatetimeIndex(last_days)))
+    historical = 100 * np.exp(np.log1p(daily).cumsum())
+    np.testing.assert_allclose(capital.addition_usd, historical.loc[capital.index], atol=1e-8, rtol=0)
+
+    scenarios = pd.read_csv(tables / "ridge_returns.csv").query("derive == '1-r' and calendrier == 'legacy'")
+    annual = scenarios.set_index("signe_ventes").loc[[1, -1], "tcac_pct"]
+    years = (daily.index[-1] - daily.index[0]).days / 365.25
+    rates = 100 * np.expm1(np.log(capital.iloc[-1] / 100) / years)
+    np.testing.assert_allclose(rates, annual, atol=1e-8, rtol=0)

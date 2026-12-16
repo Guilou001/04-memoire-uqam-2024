@@ -13,11 +13,12 @@ uv run pytest
 uv run ml-returns-pred list
 uv run python scripts/check_archive_parity.py
 uv run python scripts/plot_rank_order.py
+uv run python scripts/plot_story.py
 ```
 
 Les [tests](../tests/test_published_results.py) recalculent le rendement cumulé, le rendement annuel composé, la volatilité, la perte maximale et les ratios de Sharpe, de Sortino et d’Oméga. Ils lisent les rendements quotidiens des deux pays, pour huit modèles, quatre périodes, trois signaux et deux modes de calcul.
 
-Le [contrôle des archives](../scripts/check_archive_parity.py) exige les mêmes dates et les mêmes titres pour les séries qu’il rapproche. Un écart de rendement est un résultat de l’audit. Une série incomplète interrompt le calcul. La dernière commande redessine la figure des [classements](../results/v2/tables/rank_order.csv) avec le tableau publié.
+Le [contrôle des archives](../scripts/check_archive_parity.py) exige les mêmes dates et les mêmes titres pour les séries qu’il rapproche. Un écart de rendement est un résultat de l’audit. Une série incomplète interrompt le calcul. Les deux dernières commandes redessinent le graphique des [classements](../results/v2/tables/rank_order.csv) et les sept illustrations du récit. Les cartes et les billes sont un exemple fictif. La courbe des 100 $ US reprend le [capital en fin de mois](../results/v2/tables/ridge_capital.csv) calculé par `check_ridge_returns.py`.
 
 ## 2. Réplication avec les cours et les données macroéconomiques
 

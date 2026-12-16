@@ -1,4 +1,4 @@
-#set document(title: "Peut-on prévoir le rendement des actions au Canada et aux États-Unis ?", author: "Guillaume Vaudescal")
+#set document(title: "Quelle action va monter le plus le mois prochain ?", author: "Guillaume Vaudescal")
 #set page(
   paper: "a4",
   margin: (x: 2.0cm, y: 1.95cm),
@@ -30,7 +30,7 @@
 
 #align(center)[
   #block(width: 100%)[
-    #text(size: 18pt, fill: rgb("#142e45"), weight: "bold")[Peut-on prévoir le rendement des actions au Canada et aux États-Unis ?]
+    #text(size: 18pt, fill: rgb("#142e45"), weight: "bold")[Quelle action va monter le plus le mois prochain ?]
     #v(0.6em)
     #text(size: 10pt, fill: luma(70))[Guillaume Vaudescal · 2026-12-16 · #link("https://github.com/Guilou001/04-memoire-uqam-2024")[Guilou001/04-memoire-uqam-2024]]
   ]
@@ -39,38 +39,61 @@
 #line(length: 100%, stroke: 0.6pt + luma(190))
 #v(0.4em)
 
-Dans mon mémoire de maîtrise en économique à l’UQAM, j’ai comparé huit modèles qui utilisent les rendements passés des actions et des données macroéconomiques. *Les résultats de 2024 ne suffisent pas à démontrer que les modèles prévoyaient le rendement du mois suivant.*
+Tu as deviné que ta carte Fusée allait prendre de la valeur. Un mois plus tard, elle vaut deux billes de plus. Pourtant, quand tu vides tes poches, *il te manque trois billes*. Où sont-elles passées ?
 
-En reprenant le code, j’ai trouvé que le portefeuille additionnait les rendements des titres achetés et de ceux vendus à découvert. Avec le modèle Ridge américain, corriger ce seul signe fait passer le rendement annuel composé de *19,33 % à −0,60 %*. Les titres et les dates restent les mêmes.
+Dans mon mémoire de maîtrise en économique à l’UQAM, j’ai voulu savoir si un ordinateur pouvait choisir les bonnes actions au Canada et aux États-Unis. Pour comprendre ce que j’ai trouvé en vérifiant mes calculs, il suffit de deux cartes.
 
-#link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/reports/Vaudescal_2024_memoire_UQAM.pdf")[Mémoire de 2024] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/reports/Vaudescal_2024_resume.pdf")[Résumé original] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/reports/figures/README.md")[Les 12 figures] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/docs/AUDIT_2026-12-16.md")[Audit et références] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/rapport/rapport.pdf")[Synthèse en PDF]
+#link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/reports/Vaudescal_2024_memoire_UQAM.pdf")[Mémoire de 2024] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/reports/Vaudescal_2024_resume.pdf")[Résumé original] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/reports/figures/README.md")[Les 12 figures du mémoire] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/docs/AUDIT_2026-12-16.md")[Audit et références] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/rapport/rapport.pdf")[L’histoire en PDF]
 
-== Que se passe-t-il quand deux actions obtiennent la même prévision ?
+== La carte qu’il faut rendre
 
-Dans la simulation de 2026, le portefeuille « top 10 » achète chaque mois les dix actions les mieux classées et vend à découvert les dix dernières. Chaque titre a le même poids dans son groupe. Or, si quinze actions arrivent à égalité en tête, le code retient les dix premières dans le fichier.
+On joue aux cartes à la récré. Une Fusée coûte dix billes. Une Planète aussi.
 
-Pour mesurer l’effet de ce choix, j’ai inversé l’ordre des colonnes après avoir calculé les prévisions. Chaque action garde sa prévision et son historique de prix.
+Je te prête ma Planète. Tu peux l’échanger comme tu veux, à condition de me rendre une carte Planète dans un mois. Tu échanges la mienne contre dix billes. Avec ces dix billes, tu achètes la Fusée.
 
-#figure(image("../results/v2/figures/ordre_des_titres.png", width: 100%), numbering: none, caption: [Rendements annuels composés des huit modèles dans chaque pays, selon l’ordre des titres à égalité.])
+#figure(image("../results/v2/figures/recit/cartes.png", width: 100%), numbering: none, caption: [Au départ, chaque carte coûte dix billes. Un mois plus tard, la Fusée en vaut douze et la Planète quinze.])
 
-Aux États-Unis, le portefeuille du classifieur Hist Gradient Boosting passe de 7,42 % à −3,89 % par an. Au Canada, la régression XGBoost reste à 5,63 %. Aucun ex æquo ne modifie sa sélection sur les 192 mois. #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/rank_order.csv")[Consulter les 16 comparaisons].
+Un mois passe. Tu revends ta Fusée et tu reçois douze billes. Tu vas chercher une Planète pour me la rendre. Le marchand en veut quinze.
+
+#figure(image("../results/v2/figures/recit/billes.png", width: 100%), numbering: none, caption: [Douze billes dans ta poche, quinze pour racheter la Planète. Les trois places vides montrent ce qui manque.])
+
+Tu avais vu juste pour la Fusée. Mais la Planète a pris encore plus de valeur. *Pour gagner, il fallait que ta Fusée monte plus que ma Planète.*
 
 #pagebreak()
-== Que montre le mémoire de 2024 ?
+== Et si on jouait avec des entreprises ?
 
-Au Canada, j’utilise les données de la base macroéconomique canadienne de l’UQAM, LCDMA. Aux États-Unis, j’utilise la base mensuelle de la Réserve fédérale de Saint-Louis, FRED-MD. Aux observations sur l’emploi, les prix et les taux d’intérêt s’ajoutent les rendements passés de chaque action.
+Une action, c’est une toute petite part d’une entreprise. Comme les cartes, les actions ont un prix qui change. On peut aussi emprunter une action, la vendre et la racheter plus tard pour la rendre. C’est ce qu’on appelle une *vente à découvert*.
 
-Quatre modèles de régression estiment le rendement d’une action. Quatre modèles de classification indiquent si ce rendement sera positif. La figure 4.2 du mémoire présente les portefeuilles formés selon cette seconde règle. Le nombre d’actions achetées et vendues varie alors chaque mois.
+J’ai fait jouer huit programmes à ce jeu. Pour apprendre, chacun a regardé des années d’exemples. Il cherchait ce qui se répétait. Quand les taux d’intérêt baissaient, par exemple, quelles actions prenaient de la valeur ?
 
-#figure(image("../reports/figures/figure-4-2.png", width: 100%), numbering: none, caption: [Figure 4.2 du mémoire, page 47. Portefeuilles formés selon le signe prévu, au Canada puis aux États-Unis.])
+Je leur ai aussi montré les prix passés des actions et des chiffres sur l’emploi. Quatre programmes estimaient combien chaque action allait gagner ou perdre. Les quatre autres devaient simplement dire si elle allait monter.
 
-Les courbes montrent le logarithme de la valeur du portefeuille, ramenée à un au départ. Une ordonnée de zéro correspond à la mise initiale. Ces courbes conservent le calcul de 2024.
+#figure(image("../results/v2/figures/recit/classement.png", width: 100%), numbering: none, caption: [Dans la simulation de 2026, le programme achète les dix premières actions du classement, en laisse trente de côté et vend les dix dernières à découvert.])
 
-Une vente à découvert rapporte de l’argent quand le titre baisse. Pour chaque dollar de capital, supposons qu’on achète un dollar d’actions et qu’on en vende un autre à découvert. Si les actions achetées gagnent 2 % et les actions vendues gagnent 5 %, le portefeuille perd 3 %. Le calcul d’origine lui attribuait un gain de 7 %.
+Dans ma simulation de 2026, chaque programme classe 50 actions par pays, tous les mois. C’est le jeu du « top 10 ». Les dix premières jouent le rôle de la Fusée. Les dix dernières jouent celui de la Planète.
 
-=== Les mêmes prévisions donnent quatre résultats
+En 2024, j’avais aussi essayé une autre règle. J’achetais toutes les actions pour lesquelles le programme prévoyait une hausse et je vendais les autres à découvert. Voici ce que j’avais obtenu.
 
-Pour isoler chaque effet, j’ai repris les poids mensuels du portefeuille Ridge américain. Les quatre lignes utilisent les mêmes 4 027 séances et la même durée en années civiles. Les modifications se cumulent de haut en bas.
+#figure(image("../reports/figures/figure-4-2.png", width: 100%), numbering: none, caption: [Figure 4.2 du mémoire, page 47. Valeur des portefeuilles selon la hausse ou la baisse prévue, au Canada à gauche et aux États-Unis à droite.])
+
+Chaque courbe suit la valeur d’un panier d’actions, qu’on appelle un *portefeuille*. Sur cette échelle logarithmique, une courbe au-dessus de zéro indique qu’on a plus d’argent qu’au départ. Ces courbes reprennent le calcul de 2024. Pour les comprendre, revenons aux billes.
+
+#pagebreak()
+== Comment une perte de trois billes est devenue un gain de sept
+
+Reprenons les cartes. La Fusée a gagné deux billes et la Planète cinq. Mon programme additionnait les deux hausses. Il annonçait donc un gain de *2 + 5 = 7 billes*.
+
+Or, la Planète, il faut la racheter. Les cinq billes de plus sortent de ta poche. Le vrai résultat du jeu est *2 − 5 = −3 billes*.
+
+Quel écart cette erreur fait-elle avec de vraies actions ? J’ai repris les choix d’un des huit programmes, appelé Ridge, aux États-Unis. J’ai gardé les mêmes actions, dans les mêmes proportions et aux mêmes dates. J’ai changé un seul signe dans le calcul.
+
+#figure(image("../results/v2/figures/recit/ridge.png", width: 100%), numbering: none, caption: [Avec 100 dollars américains au départ, la courbe qui additionne les deux rendements finit à 1 687,94 dollars. Celle qui soustrait le rendement des actions vendues finit à 90,87 dollars.])
+
+Au bout de seize ans, le premier calcul affiche 1 687,94 \$ US. Une fois le signe corrigé, il reste *90,87 \$ US* sur les 100 \$ US de départ. Le rendement annuel composé passe de 19,33 % à −0,60 % avant frais. J’ai recalculé ces deux taux sur la même durée en années civiles.
+
+=== Que se passe-t-il si la Bourse est fermée le premier du mois ?
+
+Deux autres erreurs changent le résultat. Quand le prix d’une action montait, le calcul réduisait sa part dans le portefeuille avant de ramener le total à 100 %. Après le premier achat, le programme sautait aussi le rééquilibrage du mois si la Bourse était fermée le premier jour.
 
 #table(
   columns: (1fr, 28mm, 37mm),
@@ -78,81 +101,109 @@ Pour isoler chaque effet, j’ai repris les poids mensuels du portefeuille Ridge
   align: (left, right, right),
   fill: (x, y) => if y == 0 { rgb("#e3eef4") } else if calc.even(y) { rgb("#f4f8fa") },
   inset: 5pt,
-    [*Calcul appliqué au top 10 américain*],
-    [*Prises de position*],
+    [*Changements successifs pour Ridge aux États-Unis*],
+    [*Mois de transaction*],
     [*Rendement annuel composé*],
-    [Addition des deux groupes, comme en 2024],
+    [Calcul de départ, avec l’addition],
     [126],
     [19,33 %],
-    [Soustraction du rendement des titres vendus],
+    [Je soustrais le rendement des actions vendues],
     [126],
     [−0,60 %],
-    [Mise à jour des poids selon la variation des cours],
+    [Je tiens aussi compte de la variation des poids],
     [126],
     [−0,65 %],
-    [Rééquilibrage à la première séance de chaque mois],
+    [Je passe les ordres dès la première séance du mois],
     [192],
     [−0,92 %],
 )
 
-Le premier du mois tombe parfois un jour de fermeture. Le code historique sautait alors le rééquilibrage. La dernière ligne reporte l’opération à la première séance disponible. #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/scripts/check_ridge_returns.py")[Voir le calcul] et #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/ridge_returns.csv")[les résultats détaillés].
+#link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/ridge_capital.csv")[Suivre les 100 \$ US mois par mois] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/ridge_returns.csv")[Comparer les quatre calculs] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/scripts/check_ridge_returns.py")[Lire le code]
 
 #pagebreak()
-== Que savait le modèle au moment de choisir les titres ?
+== Est-ce qu’on connaissait déjà la réponse ?
 
-Prenons janvier 2008. Le modèle vise le rendement déjà réalisé entre les cours retenus pour le 1er décembre et le 1er janvier. Le portefeuille simulé ouvre ses positions le 2 janvier et commence à enregistrer leurs gains ou leurs pertes le 3 janvier.
+Retourne au dessin des deux cartes. Cache la colonne de droite avec ta main. Laquelle choisis-tu ? Maintenant, enlève ta main. Le choix est tout de suite plus facile.
 
-Or, la ligne de données du 1er janvier contient déjà la variation du marché de Toronto jusqu’au 31 janvier. J’ai retrouvé cette correspondance sur les *192 mois étudiés*. La date inscrite sur une observation indique le mois qu’elle décrit. Pour prévoir, il faut aussi connaître la date à laquelle elle est devenue disponible.
+Le programme aussi doit choisir avant de voir les prix de fin de mois. Regarde ce qui se passe au Canada en janvier 2008.
 
-#figure(image("../reports/figures/figure-4-3-ab.png", width: 100%), numbering: none, caption: [Figure 4.3 du mémoire, page 50, panneaux a et b. Importance moyenne des variables dans le modèle Hist Gradient Boosting.])
+#figure(image("../results/v2/figures/recit/calendrier.png", width: 100%), numbering: none, caption: [Le portefeuille achète le 2 janvier et commence à gagner ou perdre le 3. La cible concerne décembre, tandis qu’un des indices fournis au programme utilise déjà la clôture du 31 janvier.])
 
-À gauche, les deux premières barres correspondent au plus bas et à la clôture du marché de Toronto. La méthode SHAP mesure la contribution des variables aux prévisions. Le #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/information_dates.csv")[contrôle des dates] explique pourquoi une variable peut contribuer au modèle tout en restant inconnue le jour de la décision.
+*Le programme répond à une question sur décembre.* Le 2 janvier, le mois de décembre est terminé. Ce qui nous intéresse, c’est ce qu’on gagnera après avoir acheté les actions.
 
-== Comment interpréter les résultats de 2026 ?
+*Un des indices vient du futur.* La ligne du 1er janvier contient déjà la variation de la Bourse de Toronto jusqu’au 31 janvier. J’ai retrouvé ce décalage #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/information_dates.csv")[pendant les 192 mois étudiés].
 
-La nouvelle simulation porte sur 50 actions par pays, du 2 janvier 2008 au 29 décembre 2023. Le code produit 193 prévisions mensuelles par action. La dernière est datée du 1er janvier 2024, après la dernière séance disponible.
+#figure(image("../reports/figures/figure-4-3-ab.png", width: 100%), numbering: none, caption: [Figure 4.3 du mémoire, page 50. Les deux premières barres du graphique de gauche correspondent au plus bas et à la clôture de la Bourse de Toronto.])
 
-#table(
-  columns: (1fr, 28mm, 37mm),
-  stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { none },
-  align: (left, right, right),
-  fill: (x, y) => if y == 0 { rgb("#e3eef4") } else if calc.even(y) { rgb("#f4f8fa") },
-  inset: 5pt,
-    [*Rendement annuel composé avant frais*],
-    [*Canada*],
-    [*États-Unis*],
-    [Meilleur des huit portefeuilles top 10 dans l’ordre initial],
-    [5,63 %],
-    [7,42 %],
-    [Achat des 50 actions à parts égales],
-    [11,45 %],
-    [10,79 %],
-)
-
-Les dix achats et les dix ventes du premier portefeuille limitent son exposition nette au marché. Le second reste entièrement investi à la hausse. Leur risque diffère. Le tableau compare les #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/metrics.csv")[rendements observés dans la simulation], sans mesurer la valeur ajoutée du modèle à risque égal.
+Plus une barre est longue, plus le programme s’appuie sur cet indice pour répondre. À gauche, le cours de clôture de Toronto arrive deuxième. Même un indice très utile arrive trop tard si on doit attendre la fin du mois pour le connaître.
 
 #pagebreak()
-== Comment reprendre l’étude ?
+== Et si on changeait juste l’ordre des cartes ?
 
-Les réglages ont été choisis sur les mois qui servent ensuite à évaluer les résultats. Pour le classifieur américain Hist Gradient Boosting, certains arbres entraînés sur toute la période ont même servi à produire des prévisions antérieures. #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/warm_start.csv")[L’expérience sur les données futures] montre comment cet effet modifie le choix des titres.
+Le programme dit « Ça monte » pour les deux cartes. Elles sont à égalité. Pour les départager, on décide d’acheter la première carte posée sur la table et d’emprunter la seconde pour la vendre.
 
-Je commencerais par fixer les dates de décision et de détention. Je choisirais les réglages sur une période antérieure au test, puis je classerais les actions selon leur probabilité de hausse. #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/docs/AUDIT_2026-12-16.md")[L’audit méthodologique] détaille les contrôles à réussir avant de comparer les modèles.
+#figure(image("../results/v2/figures/recit/egalite.png", width: 100%), numbering: none, caption: [Fusée en premier, on reçoit douze billes et on en dépense quinze. Planète en premier, on en reçoit quinze et on en dépense douze.])
 
-== Comment vérifier les calculs ?
+On a seulement échangé la place des cartes. On vient de passer d’une perte de trois billes à un gain de trois billes.
 
-Avec Python 3.12 et #link("https://docs.astral.sh/uv/")[uv], ces commandes vérifient les séries publiées sans télécharger de cours boursiers.
+Dans ma simulation de 2026, si quinze actions arrivent à égalité en tête, le programme retient les dix qui apparaissent en premier dans le fichier. J’ai inversé l’ordre des actions en gardant les mêmes prix et les mêmes prévisions pour chacune.
 
-#raw("uv sync --locked --all-extras\nuv run pytest\nuv run python scripts/check_archive_parity.py\nuv run python scripts/plot_rank_order.py", block: true, lang: "bash")
+#figure(image("../results/v2/figures/ordre_des_titres.png", width: 100%), numbering: none, caption: [Rendements annuels composés des huit modèles par pays. Quand on inverse l’ordre du fichier, dix des seize rendements changent de signe.])
 
-Les tests recalculent sept mesures de performance à partir de 384 séries quotidiennes. Parmi les 21 séries américaines comparables à l’archive de 2024, dix concordent avec le mode historique de la nouvelle version. #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/archive_parity.csv")[Voir les écarts par modèle].
+*Dix résultats sur seize passent d’un gain à une perte ou l’inverse.* Aux États-Unis, le classifieur Hist Gradient Boosting passe de 7,42 % à −3,89 % par an. Au Canada, la régression XGBoost reste à 5,63 %. #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/rank_order.csv")[Voir les seize comparaisons].
 
-Pour réestimer les modèles, consulter le #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/data/raw_data/README.md")[guide des données] et les #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/docs/REPRODUCTION.md")[commandes de réplication]. Le #link("https://github.com/Guilou001/04-memoire-uqam-2024/tree/main/src/ml_returns_pred/")[code historique] et la #link("https://github.com/Guilou001/04-memoire-uqam-2024/tree/main/src/mlrp/")[version de 2026] restent disponibles séparément.
+#pagebreak()
+== Et si on achetait un peu de tout ?
+
+Imaginons que tu gardes les 50 actions et que tu mettes autant d’argent dans chacune. Comment t’en sors-tu face au meilleur des huit programmes ?
+
+#figure(image("../results/v2/figures/recit/comparaison.png", width: 100%), numbering: none, caption: [De 2008 à 2023, les 50 actions rapportent 11,45 % par an au Canada et 10,79 % aux États-Unis. Le meilleur top 10 rapporte respectivement 5,63 % et 7,42 %.])
+
+Entre le 2 janvier 2008 et le 29 décembre 2023, acheter les 50 actions rapporte davantage dans les deux pays. La comparaison porte sur la #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/metrics.csv")[règle du top 10 dans l’ordre initial du fichier], avant frais.
+
+Les deux joueurs prennent des risques différents. Si toutes les actions montent ensemble, celui qui les détient toutes en profite. Celui qui doit en rendre dix devra aussi les racheter plus cher.
+
+*Mes programmes savaient-ils choisir les bonnes actions à l’avance ?* Avec les résultats de 2024, je ne peux pas le dire. Il faut refaire la partie.
+
+== Comment refaire la partie ?
+
+Je cacherais les prix du mois prochain. Je noterais les règles et les choix du programme avant de retourner les cartes. Si trois cartes se disputaient la dernière place, je partagerais la mise en trois parts égales. Et je compterais les billes une fois la carte rendue.
+
+Dans *ce dépôt 04*, je conserve le #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/reports/Vaudescal_2024_memoire_UQAM.pdf")[mémoire], le #link("https://github.com/Guilou001/04-memoire-uqam-2024/tree/main/src/ml_returns_pred/")[code de 2024] et les #link("https://github.com/Guilou001/04-memoire-uqam-2024/tree/main/results/archive_2024/")[résultats d’origine]. La #link("https://github.com/Guilou001/04-memoire-uqam-2024/tree/main/src/mlrp/")[version de 2026] sert à reproduire les calculs et à mesurer l’effet de chaque erreur.
+
+Dans #link("https://github.com/Guilou001/05-memoire-2.0")[le projet 05, Mémoire 2.0], je reprends la question avec de nouvelles règles. Le programme vise le mois suivant, soustrait le rendement des actions vendues à découvert et choisit ses réglages avant le début du test. Il reste à traiter les égalités à la limite du classement.
+
+#pagebreak()
+== Retour au mémoire en trois graphiques, de 2008 à 2023
+
+Suis la courbe bleue à gauche, celle du modèle XGBoost au Canada. Elle plonge pendant la crise financière, remonte, puis chute de nouveau au début de 2020. Chaque graphique repart de zéro. Les échelles changent et les trois figures gardent l’erreur de signe de 2024.
+
+#figure(image("../reports/figures/figure-b-1.png", width: 74%), numbering: none, caption: [Figure B.1, page 60. De 2008 à 2011, la courbe bleue chute pendant la crise financière et repasse au-dessus de la mise de départ.])
+
+#figure(image("../reports/figures/figure-b-2.png", width: 74%), numbering: none, caption: [Figure B.2, page 61. De 2012 à 2019, la courbe bleue canadienne progresse et rejoint la courbe orange en fin de période.])
+
+#figure(image("../reports/figures/figure-b-3.png", width: 74%), numbering: none, caption: [Figure B.3, page 62. De 2020 à 2023, la courbe bleue chute au début de 2020 puis dépasse les autres courbes canadiennes.])
+
+#link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/reports/figures/README.md")[Explorer les douze figures avec leurs numéros de page]
+
+#pagebreak()
+== Pour vérifier les résultats
+
+L’#link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/docs/AUDIT_2026-12-16.md")[audit méthodologique] explique aussi comment certains mois ont servi à la fois au réglage et à l’évaluation des modèles. Dans la simulation de 2026, inverser les étiquettes « hausse » et « baisse » à partir de 2020 change #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/warm_start.csv")[138 des 144 portefeuilles antérieurs] du classifieur américain Hist Gradient Boosting.
+
+J’ai réestimé Ridge aux États-Unis et contrôlé les autres modèles à partir des séries enregistrées et d’expériences ciblées. Les tests recalculent sept mesures de performance sur 384 séries quotidiennes. #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/results/v2/tables/archive_parity.csv")[Dix des 21 séries américaines comparables] concordent avec les archives de 2024 en mode historique.
+
+Avec Python 3.12 et #link("https://docs.astral.sh/uv/")[uv], ces commandes vérifient les séries et redessinent les graphiques de 2026 sans télécharger de cours boursiers.
+
+#raw("uv sync --locked --all-extras\nuv run pytest\nuv run python scripts/check_archive_parity.py\nuv run python scripts/plot_rank_order.py\nuv run python scripts/plot_story.py", block: true, lang: "bash")
+
+#link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/data/raw_data/README.md")[Obtenir les données] · #link("https://github.com/Guilou001/04-memoire-uqam-2024/blob/main/docs/REPRODUCTION.md")[Reproduire les calculs]
 
 == English summary
 
-My 2024 MSc thesis at UQAM compared eight models for Canadian and US stock returns. The original code added the returns of stocks sold short. Subtracting them, with the same weights and dates, reduced the US Ridge portfolio’s compound annual return from 19.33% to −0.60%.
+Imagine borrowing a card worth ten marbles and trading it for another card of equal value. A month later, your card is worth twelve. Replacing the borrowed card costs fifteen. You were right that your card would rise in value, yet you lost three marbles.
 
-The 2026 review also found that forecasts targeted a period that had already ended, while some inputs contained information from later in the month. In the reconstructed portfolios, reversing the order of tied stocks changed the sign of 10 out of 16 annualized returns. The evidence does not establish out-of-sample predictability.
+My 2024 MSc thesis at UQAM compared eight models for Canadian and US stock returns. The code added the returns of stocks sold short. Subtracting them reduced the US Ridge portfolio’s compound annual return from 19.33% to −0.60%. Timing errors and ties also make it impossible to conclude that the models could pick winners in advance.
 
 == Crédits et citation
 
