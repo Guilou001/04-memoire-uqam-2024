@@ -15,7 +15,7 @@ Le Canada apparaît à gauche et les États-Unis à droite. Un clic sur une figu
 
 L’ordonnée des courbes représente le logarithme naturel de la valeur du portefeuille, qui vaut un au départ. Une ordonnée nulle correspond donc au capital initial. À 1, la valeur du portefeuille vaut environ 2,72 fois la mise de départ.
 
-Le code de 2024 additionnait les rendements des deux groupes de titres. Une hausse des titres vendus à découvert augmentait donc la valeur affichée. Les courbes illustrent ce calcul historique. [L’audit](../../docs/AUDIT_2026-12-16.md) en mesure l’effet et précise les réserves sur les indices, les dates et les prévisions.
+Les courbes reprennent les simulations du mémoire avant les coûts de transaction. La [note méthodologique](../../docs/AUDIT_2026-12-16.md) détaille le calendrier des observations et le calcul des rendements.
 
 ## Les résultats sur toute la période
 
@@ -35,7 +35,7 @@ La figure 4.2 regroupe les titres selon la hausse ou la baisse prévue. Le nombr
 
 La méthode SHAP attribue à chaque variable une contribution à la prévision du modèle. En haut, les barres indiquent l’importance moyenne des variables. En bas, les points présentent le sens et l’ampleur de leurs contributions.
 
-Le plus bas et la clôture du marché de Toronto occupent les deux premiers rangs au Canada. [Le contrôle des dates](../../results/v2/tables/information_dates.csv) montre quand la variation mensuelle de la clôture devient observable.
+Au Canada, le cours le plus bas du mois et le cours de clôture de l’indice de Toronto contribuent le plus aux prévisions d’Hist Gradient Boosting. Aux États-Unis, les prix à la production des biens finis occupent le premier rang.
 
 ![Figure 4.3 du mémoire, page 50. Importance globale et contributions locales des variables du classifieur Hist Gradient Boosting.](figure-4-3.png)
 
