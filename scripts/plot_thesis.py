@@ -16,7 +16,7 @@ TABLES = RESULTS_DIR / "tables"
 INK, SOFT, GRID = "#142E45", "#455F70", "#CADBE4"
 BLUE = "#006798"
 RUST = "#AD421A"
-PAPER = "#F7FAFC"
+PAPER = "#FFFFFF"
 
 
 def canvas(height):
@@ -29,7 +29,7 @@ def canvas(height):
 
 def save(ax, name):
     OUT.mkdir(exist_ok=True, parents=True)
-    ax.figure.savefig(OUT / f"{name}.png", dpi=144)
+    ax.figure.savefig(OUT / f"{name}.png", dpi=144, facecolor=PAPER, transparent=False)
     plt.close(ax.figure)
 
 

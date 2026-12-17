@@ -5,9 +5,20 @@ from itertools import product
 import numpy as np
 import pandas as pd
 import pytest
+from PIL import Image
 
 from mlrp.config import COUNTRIES, LONG_SHORT_MODES, PERIODS, RESULTS_DIR, SIGNALS, THESIS_MODELS
 from mlrp.portfolio import strategy_returns
+
+
+def test_thesis_figures_have_opaque_white_backgrounds():
+    folder = RESULTS_DIR / "figures" / "memoire"
+    for name in ("calendrier", "classification", "comparaison", "regression", "ridge", "signaux"):
+        with Image.open(folder / f"{name}.png") as image:
+            pixels = np.asarray(image.convert("RGBA"))
+            assert (pixels[:, :, 3] == 255).all(), name
+            white = (pixels[:, :, :3] == 255).all(axis=2)
+            assert white.mean() > 0.5 and white[[0, -1], :].all() and white[:, [0, -1]].all(), name
 
 
 def test_daily_series_reconcile_to_published_metrics():
